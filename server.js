@@ -13,6 +13,7 @@ const mongoose = require('mongoose');
 
 const indexRouter = require('./routes/index');
 const authorRouter = require('./routes/authors');
+const bookRouter = require('./routes/books');
 
 /***********************/
 /* START THE APPLICATION
@@ -44,6 +45,7 @@ db.on('open', () => console.log('Connected to mongoose'));
 /***********************/
 app.use('/', indexRouter);
 app.use('/authors', authorRouter);
+app.use('/books', bookRouter);
 
 /***********************/
 /* LISTEN

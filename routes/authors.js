@@ -42,10 +42,10 @@ router.post('/', async (req, res) => {
   //   .save()
   //   .then(newAuthor => {
   //     res.redirect('/authors');
-  //   })(err => {
+  //   })
+  //   .catch(err => {
   //     res.render('authors/new', {
-  //       auth
-  //   .catchor: author,
+  //       author: author,
   //       errorMessage: 'Error Creating Author...',
   //     });
   //   });
