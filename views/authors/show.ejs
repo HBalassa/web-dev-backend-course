@@ -4,6 +4,8 @@
 <% if (locals.booksByAuthor.length > 0) { %>
   <h2>Books by <%= locals.author.name %></h2>
   <% locals.booksByAuthor.forEach((book) => { %>
-    <img height="150" width="100" src="<%= book.coverImagePath %>">
+    <a href="/books/<%= book.id %>">
+      <img height="150" width="100" src="<%= book.coverImagePath %>">
+    </a>
   <% }) %>
 <% } %>

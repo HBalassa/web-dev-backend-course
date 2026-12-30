@@ -51,7 +51,7 @@ router.post('/', async (req, res) => {
   book
     .save()
     .then(newBook => {
-      res.redirect('/books');
+      res.redirect(`/books/${book.id}`);
     })
     .catch(async error => {
       try {
@@ -65,6 +65,62 @@ router.post('/', async (req, res) => {
         res.redirect('/books');
       }
     });
+});
+
+// Show one book
+router.get('/:id', async (req, res) => {
+  try {
+    const book = await Book.findById(req.params.id).populate('author').exec();
+    res.render('books/show', { book: book });
+  } catch {}
+});
+
+// Edit one book
+router.get('/:id/edit', async (req, res) => {
+  try {
+    const book = await Book.findById(req.params.id);
+    const authors = await Author.find({});
+    res.render('books/edit', { book: book, authors: authors });
+  } catch {
+    res.redirect('/books');
+  }
+});
+
+// Update one book
+router.put('/:id', async (req, res) => {
+  let book;
+  try {
+    book = await Book.findById(req.params.id);
+    book.title = req.body.title;
+    book.author = req.body.author;
+    book.publishDate = new Date(req.body.publishDate);
+    book.pageCount = req.body.pageCount;
+    book.description = req.body.description;
+    if (req.body.cover != null && req.body.cover !== '')
+      saveCover(book, req.body.cover);
+    await book.save();
+    res.redirect(`/books/${book.id}`);
+  } catch {
+    if (book != null) res.redirect(`/books/${book.id}`);
+    else res.redirect('/');
+  }
+});
+
+// Delete one book
+router.delete('/:id', async (req, res) => {
+  let book;
+  try {
+    book = await Book.findById(req.params.id);
+    if (book == null) res.redirect('/');
+    await book.deleteOne();
+    res.redirect('/books');
+  } catch {
+    if (book == null) {
+      res.redirect('/');
+    } else {
+      res.redirect(`/books/${book.id}`);
+    }
+  }
 });
 
 function saveCover(book, coverEncoded) {
